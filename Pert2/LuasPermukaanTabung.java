@@ -1,7 +1,7 @@
 package Pert2;
 import java.lang.Math;
 import java.util.Scanner;
-public class test {
+public class LuasPermukaanTabung {
     public static void main(String[] args) {
         double r;
         double t;
