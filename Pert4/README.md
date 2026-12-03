@@ -1,36 +1,12 @@
-# Implementasi Pertemuan 4: Function dan Parameter
-**Proyek:** Sistem Penyewaan Lapangan Olahraga Badminton (`package ProjectFiks`)
+# Laporan Praktikum 4 — Pemrograman Berorientasi Objek
 
-Pada tahap ini, program tidak lagi ditulis secara prosedural di dalam satu blok `main`, melainkan dipecah ke dalam beberapa blok sub-program (*method*/*function*) yang memiliki tugas spesifik serta saling bertukar data melalui parameter.
+Repositori ini berisi catatan dan perbandingan kode program **Sistem Penyewaan Lapangan Badminton** sebelum dan sesudah implementasi materi Pertemuan 4.
 
----
+## Perbandingan Sebelum vs. Sesudah Materi 4
+* **Sebelum (`DuaTiga.java`)**: Seluruh proses—mulai dari mengambil input pengguna, memilih tipe lapangan, menghitung biaya sewa, menerapkan diskon, hingga mencetak struk—ditulis berurutan di dalam satu blok `main`. Cara ini cukup untuk program kecil, tetapi membuat `main` makin panjang saat fitur bertambah.
+* **Sesudah (`LatihanLiveCode.java`)**: Program mulai memecah tugas ke dalam method terpisah (`public static`) dengan parameter yang jelas, sehingga bagian `main` lebih fokus mengatur alur utama program dan memanggil fungsi sesuai kebutuhannya.
 
-### 1. Method *Returning Value* (Fungsi yang Mengembalikan Nilai)
-*Method* jenis ini dideklarasikan dengan tipe data tertentu (bukan `void`) dan wajib memiliki pernyataan `return` untuk mengirimkan hasil akhir kembali ke pemanggilnya. Pada program ini, *returning method* digunakan untuk mengambil data dari masing-masing objek:
-* **Tipe Kembalian `String`:**
-  * `APenyewa.getNama()` — mengembalikan nama penyewa yang telah diinput.
-  * `BLapangan.getTipeLapangan()` — mengembalikan nama kategori lapangan (Reguler, VIP, atau VVIP).
-  * `BLapangan.getFasilitas()` — mengembalikan deskripsi fasilitas yang didapat pada lapangan terpilih.
-* **Tipe Kembalian `int`:**
-  * `CPenyewaan.getLamaSewa()` — mengembalikan durasi penyewaan lapangan dalam satuan jam.
-* **Tipe Kembalian `double`:**
-  * `BLapangan.getHargaPerJam()` — mengembalikan tarif sewa per jam dari lapangan yang dipilih.
-  * `CPenyewaan.getHargaAwal()` — mengembalikan total biaya sebelum dikurangi potongan promo.
-  * `CPenyewaan.getDiskon()` — mengembalikan nominal potongan diskon 20% yang didapat penyewa.
-  * `CPenyewaan.getTotalHarga()` — mengembalikan total tagihan akhir yang harus dibayar.
-
----
-
-### 2. Method *Void / Non-Returning Value* (Fungsi Tanpa Nilai Kembalian)
-*Method* dengan kata kunci `void` digunakan untuk menjalankan instruksi atau mengubah kondisi internal objek tanpa mengembalikan nilai apa pun ke baris pemanggilnya:
-* `APenyewa.setNama(String nama)` — menyimpan data teks nama ke dalam objek `penyewa`.
-* `BLapangan.setTipeLapangan(...)`, `setHargaPerJam(...)`, dan `setFasilitas(...)` — memperbarui data detail lapangan.
-* `CPenyewaan.setLamaSewa(int lamaSewa)` — memvalidasi dan menyimpan durasi waktu penyewaan.
-* `CPenyewaan.hitungBiaya(double hargaPerJam)` — mengeksekusi proses perhitungan biaya awal, pengecekan syarat diskon, hingga pembulatan total biaya akhir.
-
----
-
-### 3. Penerapan Parameter & *Message Passing* Antar-Objek
-Program menerapkan mekanisme **Pass-by-Value** pada tipe data primitif dan referensi objek untuk menghubungkan alur kerja antar-kelas di dalam `DMain`:
-* **Parameter Formal & Aktual:** Pada deklarasi `public void hitungBiaya(double hargaPerJam)`, variabel `hargaPerJam` bertindak sebagai *parameter formal* yang menerima salinan nilai dari *parameter aktual* saat dipanggil di `DMain`.
-* **Komunikasi Antar-Objek (*Message Passing*):** Terlihat pada baris `transaksi.hitungBiaya(lapangan.getHargaPerJam());` di kelas `DMain`. Nilai kembalian dari *method* milik objek `lapangan` dikirimkan langsung sebagai argumen ke dalam *method* milik objek `transaksi` untuk dihitung.
+## Apa Saja yang Ditambahkan pada Implementasi Materi 4?
+* **Method `hitungTotalSewa(int lamaSewa, double hargaPerJam)`**: Menangani perhitungan dasar biaya sewa (`lamaSewa * hargaPerJam`) dan mengembalikan hasilnya (`return`) ke pemanggil. Jika rumus tarif dasar berubah di kemudian hari, perubahannya cukup dilakukan di satu tempat ini.
+* **Method `tampilkanStruk(String nama, String tipe, int lama, double total)`**: Mengambil alih bagian pencetakan struk ke layar agar format tampilan rapi dan terpisah dari logika input maupun perhitungan.
+* **Pemanggilan method di dalam `main`**: Nilai variabel seperti `lamaSewa`, `hargaPerJam`, `namaPenyewa`, `namaLapangan`, dan `totalHarga` dikirim sebagai argumen saat memanggil method, sementara aturan pemilihan lapangan (Reguler Rp 40.000/jam atau VIP Karpet Vinyl Rp 75.000/jam), diskon 20% untuk sewa lebih dari 3 jam, serta pembulatan ke atas dengan `Math.ceil` tetap dijalankan pada alur program.

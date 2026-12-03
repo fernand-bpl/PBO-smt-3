@@ -1,24 +1,9 @@
-# Implementasi Pertemuan 6: Encapsulation (Implementation in Case Study)
-**Proyek:** Sistem Penyewaan Lapangan Olahraga Badminton (`package ProjectFiks`)
+# Laporan Praktikum 6 — Pemrograman Berorientasi Objek (`ProjectFiks`)
 
-Pada tahap ini, konsep enkapsulasi diimplementasikan secara menyeluruh ke dalam studi kasus nyata penyewaan lapangan badminton dengan memisahkan tanggung jawab antar-kelas (*separation of concerns*) dan mengamankan logika bisnis di dalamnya.
+Pada praktikum ini, program **Sistem Penyewaan Lapangan Badminton** dikembangkan dengan menerapkan konsep **Encapsulation** sehingga data dan logika terbagi ke beberapa *class* di dalam *package* `ProjectFiks`.
 
----
-
-### 1. Pemisahan Struktur Kelas Berdasarkan Entitas Sistem
-Sistem dipecah menjadi 4 file kelas di dalam `package ProjectFiks` agar setiap kelas fokus mengelola datanya sendiri:
-* **`APenyewa.java`:** Bertanggung jawab khusus menyimpan dan mengelola identitas pelanggan.
-* **`BLapangan.java`:** Bertanggung jawab menyimpan spesifikasi master data lapangan (nama tipe, tarif per jam, dan daftar fasilitas).
-* **`CPenyewaan.java`:** Bertanggung jawab memproses seluruh logika transaksi penyewaan, durasi, potongan promo, dan kalkulasi tagihan.
-* **`DMain.java`:** Bertindak sebagai *driver class* yang hanya menangani alur interaksi input/output pengguna (`Scanner` dan pencetakan struk) tanpa mencampuri rumus perhitungan di dalamnya.
-
----
-
-### 2. Validasi Integritas Data di Dalam *Setter*
-Enkapsulasi dimanfaatkan untuk menyaring input yang tidak masuk akal sebelum disimpan ke memori objek. Pada kelas `CPenyewaan`, *method* `setLamaSewa(int lamaSewa)` dilengkapi struktur kontrol percabangan:
-```java
-if (lamaSewa > 0) {
-    this.lamaSewa = lamaSewa;
-} else {
-    this.lamaSewa = 0;
-}
+## Penerapan Encapsulation & Struktur Class
+* **`APenyewa.java`**: Menyimpan atribut `private String nama` agar tidak diakses langsung dari luar *class*, serta menyediakan `setNama(...)` dan `getNama()` untuk mengatur dan mengambil data penyewa.
+* **`BLapangan.java`**: Melindungi atribut `private String tipeLapangan` dan `private double hargaPerJam`, dilengkapi konstruktor berparameter `BLapangan(String tipeLapangan, double hargaPerJam)` serta *setter* dan *getter* masing-masing atribut.
+* **`CPenyewaan.java`**: Mengenkapsulasi data transaksi (`lamaSewa`, `hargaAwal`, `totalHarga`, `diskon`) dengan akses `private`. Di dalamnya terdapat validasi pada `setLamaSewa(int lamaSewa)` (menolak nilai `<= 0` dengan mengaturnya ke `0`), method `hitungBiaya(double hargaPerJam)` untuk menghitung biaya, diskon 20% jika sewa lebih dari 3 jam, serta pembulatan dengan `Math.ceil`, dan *getter* untuk membaca hasil perhitungan.
+* **`DMain.java`**: Berperan sebagai *driver class* yang menerima input pengguna, membuat objek `APenyewa`, `BLapangan`, dan `CPenyewaan`, menjalankan proses perhitungan, lalu mencetak struk menggunakan method *getter*.
