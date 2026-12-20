@@ -1,4 +1,4 @@
-# Pertemuan 12 — Soal 1: Identifikasi Suara Hewan
+# Pertemuan 12 — Soal 1:Suara Hewan
 
 Program Java berbasis **Object-Oriented Programming (OOP)** untuk menampilkan suara hewan berdasarkan pilihan pengguna (`Kucing` atau `Anjing`). Program ini mencontohkan bagaimana satu referensi kelas induk dapat menjalankan perilaku berbeda saat *runtime* sekaligus menangani kesalahan input pengguna.
 
